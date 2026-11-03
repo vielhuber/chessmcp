@@ -9,15 +9,6 @@
         "pathTypes": {}
     },
     {
-        "name": "titledPlayers",
-        "path": "/titled/{title}",
-        "method": "GET",
-        "description": "List players holding a chess title.",
-        "url": "https://www.chess.com/news/view/published-data-api",
-        "text": false,
-        "pathTypes": {}
-    },
-    {
         "name": "stats",
         "path": "/player/{username}/stats",
         "method": "GET",
@@ -27,28 +18,10 @@
         "pathTypes": {}
     },
     {
-        "name": "online",
-        "path": "/player/{username}/is-online",
-        "method": "GET",
-        "description": "Read the public recent-online indicator.",
-        "url": "https://www.chess.com/news/view/published-data-api",
-        "text": false,
-        "pathTypes": {}
-    },
-    {
         "name": "games",
         "path": "/player/{username}/games",
         "method": "GET",
         "description": "Read current daily games.",
-        "url": "https://www.chess.com/news/view/published-data-api",
-        "text": false,
-        "pathTypes": {}
-    },
-    {
-        "name": "gamesToMove",
-        "path": "/player/{username}/games/to-move",
-        "method": "GET",
-        "description": "Read daily games awaiting a move.",
         "url": "https://www.chess.com/news/view/published-data-api",
         "text": false,
         "pathTypes": {}
@@ -75,18 +48,6 @@
         }
     },
     {
-        "name": "liveGames",
-        "path": "/player/{username}/games/live/{baseTime}/{increment}",
-        "method": "GET",
-        "description": "Read completed live games for a time control.",
-        "url": "https://www.chess.com/news/view/published-data-api",
-        "text": false,
-        "pathTypes": {
-            "baseTime": "int",
-            "increment": "int"
-        }
-    },
-    {
         "name": "gamesPgn",
         "path": "/player/{username}/games/{year}/{month}/pgn",
         "method": "GET",
@@ -97,200 +58,5 @@
             "year": "int",
             "month": "int"
         }
-    },
-    {
-        "name": "playerClubs",
-        "path": "/player/{username}/clubs",
-        "method": "GET",
-        "description": "List public club memberships.",
-        "url": "https://www.chess.com/news/view/published-data-api",
-        "text": false,
-        "pathTypes": {}
-    },
-    {
-        "name": "playerMatches",
-        "path": "/player/{username}/matches",
-        "method": "GET",
-        "description": "List public team match participation.",
-        "url": "https://www.chess.com/news/view/published-data-api",
-        "text": false,
-        "pathTypes": {}
-    },
-    {
-        "name": "playerTournaments",
-        "path": "/player/{username}/tournaments",
-        "method": "GET",
-        "description": "List public tournament participation.",
-        "url": "https://www.chess.com/news/view/published-data-api",
-        "text": false,
-        "pathTypes": {}
-    },
-    {
-        "name": "club",
-        "path": "/club/{clubId}",
-        "method": "GET",
-        "description": "Read a public club profile.",
-        "url": "https://www.chess.com/news/view/published-data-api",
-        "text": false,
-        "pathTypes": {}
-    },
-    {
-        "name": "clubMembers",
-        "path": "/club/{clubId}/members",
-        "method": "GET",
-        "description": "Read club members grouped by activity.",
-        "url": "https://www.chess.com/news/view/published-data-api",
-        "text": false,
-        "pathTypes": {}
-    },
-    {
-        "name": "clubMatches",
-        "path": "/club/{clubId}/matches",
-        "method": "GET",
-        "description": "Read club team matches.",
-        "url": "https://www.chess.com/news/view/published-data-api",
-        "text": false,
-        "pathTypes": {}
-    },
-    {
-        "name": "tournament",
-        "path": "/tournament/{tournamentId}",
-        "method": "GET",
-        "description": "Read a public tournament.",
-        "url": "https://www.chess.com/news/view/published-data-api",
-        "text": false,
-        "pathTypes": {}
-    },
-    {
-        "name": "tournamentRound",
-        "path": "/tournament/{tournamentId}/{round}",
-        "method": "GET",
-        "description": "Read a tournament round.",
-        "url": "https://www.chess.com/news/view/published-data-api",
-        "text": false,
-        "pathTypes": {
-            "round": "int"
-        }
-    },
-    {
-        "name": "tournamentGroup",
-        "path": "/tournament/{tournamentId}/{round}/{group}",
-        "method": "GET",
-        "description": "Read a tournament round group.",
-        "url": "https://www.chess.com/news/view/published-data-api",
-        "text": false,
-        "pathTypes": {
-            "round": "int",
-            "group": "int"
-        }
-    },
-    {
-        "name": "match",
-        "path": "/match/{matchId}",
-        "method": "GET",
-        "description": "Read a daily team match.",
-        "url": "https://www.chess.com/news/view/published-data-api",
-        "text": false,
-        "pathTypes": {
-            "matchId": "int"
-        }
-    },
-    {
-        "name": "matchBoard",
-        "path": "/match/{matchId}/{board}",
-        "method": "GET",
-        "description": "Read one board of a daily team match.",
-        "url": "https://www.chess.com/news/view/published-data-api",
-        "text": false,
-        "pathTypes": {
-            "matchId": "int",
-            "board": "int"
-        }
-    },
-    {
-        "name": "liveMatch",
-        "path": "/match/live/{matchId}",
-        "method": "GET",
-        "description": "Read a live team match.",
-        "url": "https://www.chess.com/news/view/published-data-api",
-        "text": false,
-        "pathTypes": {
-            "matchId": "int"
-        }
-    },
-    {
-        "name": "liveMatchBoard",
-        "path": "/match/live/{matchId}/{board}",
-        "method": "GET",
-        "description": "Read one board of a live team match.",
-        "url": "https://www.chess.com/news/view/published-data-api",
-        "text": false,
-        "pathTypes": {
-            "matchId": "int",
-            "board": "int"
-        }
-    },
-    {
-        "name": "country",
-        "path": "/country/{country}",
-        "method": "GET",
-        "description": "Read country metadata.",
-        "url": "https://www.chess.com/news/view/published-data-api",
-        "text": false,
-        "pathTypes": {}
-    },
-    {
-        "name": "countryPlayers",
-        "path": "/country/{country}/players",
-        "method": "GET",
-        "description": "List active players in a country.",
-        "url": "https://www.chess.com/news/view/published-data-api",
-        "text": false,
-        "pathTypes": {}
-    },
-    {
-        "name": "countryClubs",
-        "path": "/country/{country}/clubs",
-        "method": "GET",
-        "description": "List clubs in a country.",
-        "url": "https://www.chess.com/news/view/published-data-api",
-        "text": false,
-        "pathTypes": {}
-    },
-    {
-        "name": "dailyPuzzle",
-        "path": "/puzzle",
-        "method": "GET",
-        "description": "Read the daily puzzle and PGN.",
-        "url": "https://www.chess.com/news/view/published-data-api",
-        "text": false,
-        "pathTypes": {}
-    },
-    {
-        "name": "randomPuzzle",
-        "path": "/puzzle/random",
-        "method": "GET",
-        "description": "Read a random previous daily puzzle.",
-        "url": "https://www.chess.com/news/view/published-data-api",
-        "text": false,
-        "pathTypes": {}
-    },
-    {
-        "name": "streamers",
-        "path": "/streamers",
-        "method": "GET",
-        "description": "List public chess streamers.",
-        "url": "https://www.chess.com/news/view/published-data-api",
-        "text": false,
-        "pathTypes": {}
-    },
-    {
-        "name": "leaderboards",
-        "path": "/leaderboards",
-        "method": "GET",
-        "description": "Read public leaderboards.",
-        "url": "https://www.chess.com/news/view/published-data-api",
-        "text": false,
-        "pathTypes": {}
     }
 ]
