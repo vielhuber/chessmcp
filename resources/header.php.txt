@@ -1,0 +1,20 @@
+<?php
+declare(strict_types=1);
+
+namespace vielhuber\chessmcp;
+
+use vielhuber\simplemcp\Attributes\McpTool;
+use vielhuber\simplemcp\Attributes\Schema;
+
+final class chessmcp
+{
+    private readonly Client $client;
+
+    /**
+     * Reuse the same public API client from PHP and MCP.
+     */
+    public function __construct(?string $userAgent = null)
+    {
+        $userAgent ??= getenv('CHESS_USER_AGENT') ?: $_ENV['CHESS_USER_AGENT'] ?? '';
+        $this->client = new Client($userAgent === '' ? 'chessmcp/0.1 (+https://github.com/vielhuber/chessmcp)' : $userAgent);
+    }

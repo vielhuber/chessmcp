@@ -1,0 +1,27 @@
+
+    /**
+     * Read the newest completed games across available monthly archives.
+     *
+     * @return array<mixed>
+     */
+    #[McpTool]
+    public function recentGames(string $username, #[Schema(minimum: 1, maximum: 100)] int $limit = 20): array
+    {
+        if ($limit < 1 || $limit > 100) {
+            throw ChessException::failed('Use a game limit between 1 and 100.');
+        }
+        $archives = $this->archives($username)['archives'];
+        rsort($archives, SORT_STRING);
+        $games = [];
+        foreach ($archives as $archive) {
+            if (preg_match('~/games/(\d{4})/(\d{2})$~D', $archive, $matches) !== 1) {
+                throw ChessException::failed('Chess.com returned an invalid archive URL.');
+            }
+            $games = array_merge($games, $this->monthlyGames($username, (int) $matches[1], (int) $matches[2])['games']);
+            if (count($games) >= $limit) {
+                break;
+            }
+        }
+        usort($games, static fn($left, $right) => $right['end_time'] <=> $left['end_time']);
+        return ['games' => array_slice($games, offset: 0, length: $limit)];
+    }
